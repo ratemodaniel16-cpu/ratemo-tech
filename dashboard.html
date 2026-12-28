@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Ratemo Tech</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="auth-container">
+        <h1>Ratemo Tech</h1>
+        <h2>Welcome to Your Dashboard</h2>
+
+        <p id="userName">Loading your account...</p>
+        <section id="adminPanel" style="display: none;">
+    <h2>Contact Messages</h2>
+    <div id="messagesList">
+        Loading messages...
+    </div>
+</section>
+
+        <button id="logoutButton">Logout</button>
+
+        <p><a href="index.html">Back to Home</a></p>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+   <script src="dashboard.js"></script> 
+
+</body>
+</html>

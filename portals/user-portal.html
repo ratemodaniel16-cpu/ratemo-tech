@@ -1,0 +1,54 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Portal | RATEMO TECH</title>
+    <link rel="stylesheet" href="user-portal.css">
+</head>
+<body>
+
+    <header>
+        <h2>RATEMO TECH</h2>
+        <p>USER PORTAL</p>
+    </header>
+
+    <main class="portal-container">
+        <h1>Welcome Back!</h1>
+        <p>Access your RATEMO TECH account.</p>
+
+        <div class="portal-card">
+            <h2>User Dashboard</h2>
+            <p>Manage your account and explore our services.</p>
+
+            <button onclick="openDashboard()">
+                Open Dashboard
+            </button>
+        </div>
+
+        <a href="../index.html">Back to Home</a>
+    </main>
+
+    <footer>
+        <p>© 2026 RATEMO TECH. All rights reserved.</p>
+    </footer>
+
+   <!-- Supabase Library -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<!-- Existing Authentication -->
+<script src="../auth.js"></script>
+
+<!-- Portal JavaScript -->
+<script src="user-portal.js"></script>
+</body>
+</html>
+<!-- Supabase Library -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<!-- Shared Supabase Configuration -->
+<script src="../supabase-config.js"></script>
+
+<!-- User Portal Logic -->
+<script src="user-portal.js"></script>
