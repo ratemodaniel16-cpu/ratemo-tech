@@ -1,0 +1,257 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Python Projects | Ratemo Tech</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .python-hero {
+            text-align: center;
+            padding: 90px 20px 50px;
+        }
+
+        .python-hero h1 {
+            font-size: clamp(32px, 5vw, 52px);
+            margin-bottom: 15px;
+        }
+
+        .python-hero p {
+            max-width: 650px;
+            margin: auto;
+            line-height: 1.8;
+            opacity: 0.8;
+        }
+
+        .python-projects {
+            max-width: 1150px;
+            margin: auto;
+            padding: 30px 20px 90px;
+        }
+
+        .python-projects .project-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+        }
+
+        .python-projects .project-card {
+            padding: 28px;
+            border-radius: 16px;
+            transition: transform 0.3s ease;
+        }
+
+        .python-projects .project-card:hover {
+            transform: translateY(-7px);
+        }
+
+        .python-icon {
+            font-size: 45px;
+            margin-bottom: 18px;
+        }
+
+        .python-projects .project-card h2 {
+            margin-bottom: 12px;
+        }
+
+        .python-projects .project-card p {
+            line-height: 1.7;
+            margin-bottom: 18px;
+        }
+
+        .project-tech {
+            margin-bottom: 22px;
+            font-size: 13px;
+            opacity: 0.75;
+        }
+
+        .python-projects .project-card a {
+            display: inline-block;
+            text-decoration: none;
+        }
+
+        .back-home {
+            display: inline-block;
+            margin-top: 25px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        @media(max-width: 600px) {
+            .python-hero {
+                padding-top: 65px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="logo">RATEMO TECH</div>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="index.html#projects">Projects</a>
+        </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="python-hero">
+
+        <h1>Python Programming Projects</h1>
+
+        <p>
+            Explore practical Python applications built by Ratemo Tech.
+            From simple calculations to useful management systems,
+            every project represents creativity, learning and innovation.
+        </p>
+
+        <a href="index.html" class="back-home">
+            ← Back to Home
+        </a>
+
+    </section>
+
+    <!-- PROJECT COLLECTION -->
+    <section class="python-projects">
+
+        <div class="project-container">
+
+            <!-- PROJECT 1 -->
+            <div class="project-card">
+
+                <div class="python-icon">🧮</div>
+
+                <h2>Python Calculator</h2>
+
+                <p>
+                    A menu-driven calculator that performs addition,
+                    subtraction, multiplication and division with
+                    input validation.
+                </p>
+
+                <div class="project-tech">
+                    Python | Functions | Conditions | Loops
+                </div>
+
+              <div class="project-actions">
+
+    <a href="python-projects/calculator.html" class="btn">
+        Play Online
+    </a>
+
+    <a href="python-projects/calculator.py"
+       class="btn" download>
+        Download Python Code
+    </a>
+
+</div> 
+
+            </div>
+
+            <!-- PROJECT 2 -->
+            <div class="project-card">
+
+                <div class="python-icon">🎓</div>
+
+                <h2>Student Records Manager</h2>
+
+                <p>
+                    A student management application that supports
+                    registration, searching, viewing and deleting
+                    student records.
+                </p>
+
+                <div class="project-tech">
+                    Python | Lists | Dictionaries | Functions
+                </div>
+
+               <div class="project-actions">
+
+    <a href="python-projects/student_records.html" class="btn">
+        Play Online
+    </a>
+
+    <a href="python-projects/student_records.py"
+       class="btn" download>
+        Download Python Code
+    </a>
+
+</div> 
+
+            </div>
+
+            <!-- PROJECT 3 -->
+            <div class="project-card">
+
+                <div class="python-icon">🎯</div>
+
+                <h2>Quiz Game</h2>
+
+                <p>
+                    An interactive multiple-choice quiz with random
+                    questions, automatic scoring and instant feedback.
+                </p>
+
+                <div class="project-tech">
+                    Python | Random Module | Loops | Functions
+                </div>
+
+                <div class="project-actions">
+    <a href="python-projects/quiz_game.html" class="btn">
+        Play Online
+    </a>
+
+    <a href="python-projects/quiz_game.py" class="btn" download>
+        Download Python Code
+    </a>
+</div>
+
+            </div>
+
+            <!-- PROJECT 4 -->
+            <div class="project-card">
+
+                <div class="python-icon">🔐</div>
+
+                <h2>Password Generator</h2>
+
+                <p>
+                    A password generation tool that creates random
+                    passwords using letters, numbers and symbols.
+                </p>
+
+                <div class="project-tech">
+                    Python | Secrets Module | String Module
+                </div>
+
+                <div class="project-actions">
+    <a href="python-projects/password_generator.html" class="btn">
+        Play Online
+    </a>
+
+    <a href="python-projects/password_generator.py" class="btn" download>
+        Download Python Code
+    </a>
+</div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        © 2026 Ratemo Tech. All Rights Reserved.
+    </footer>
+
+</body>
+</html>

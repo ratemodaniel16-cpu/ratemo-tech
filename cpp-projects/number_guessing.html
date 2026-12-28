@@ -1,0 +1,162 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Number Guessing Game | Ratemo Tech</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+    background: #080d1c;
+    color: white;
+}
+
+.game {
+    width: 100%;
+    max-width: 450px;
+    padding: 30px;
+    text-align: center;
+    background: #111a30;
+    border: 1px solid #263858;
+    border-radius: 18px;
+}
+
+h1 {
+    color: #38bdf8;
+}
+
+p {
+    color: #b8c5d9;
+    line-height: 1.6;
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    margin: 15px 0;
+    border: 1px solid #385477;
+    border-radius: 8px;
+    background: #080d1c;
+    color: white;
+    font-size: 18px;
+    text-align: center;
+}
+
+button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    background: #0284c7;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #0369a1;
+}
+
+#message {
+    min-height: 28px;
+    margin-top: 20px;
+    font-weight: bold;
+}
+
+#attempts {
+    color: #38bdf8;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="game">
+    <h1>Number Guessing Game</h1>
+
+    <p>
+        I'm thinking of a number between 1 and 100.
+        Can you guess it?
+    </p>
+
+    <input
+        type="number"
+        id="guess"
+        min="1"
+        max="100"
+        placeholder="Enter your guess"
+    >
+
+    <button onclick="checkGuess()">Check Guess</button>
+    <button onclick="restartGame()">Restart</button>
+
+    <div id="message">Make your first guess!</div>
+    <p id="attempts">Attempts: 0</p>
+</div>
+
+<script>
+let secretNumber = Math.floor(Math.random() * 100) + 1;
+let attempts = 0;
+let finished = false;
+
+function checkGuess() {
+    const input = document.getElementById("guess");
+    const guess = Number(input.value);
+    const message = document.getElementById("message");
+
+    if (finished) {
+        message.textContent = "Please restart the game!";
+        return;
+    }
+
+    if (input.value === "" || guess < 1 || guess > 100) {
+        message.textContent = "Enter a number between 1 and 100.";
+        return;
+    }
+
+    attempts++;
+
+    if (guess === secretNumber) {
+        message.textContent = "Correct! You guessed the number!";
+        finished = true;
+    } else if (guess < secretNumber) {
+        message.textContent = "Too low! Try a higher number.";
+    } else {
+        message.textContent = "Too high! Try a lower number.";
+    }
+
+    document.getElementById("attempts").textContent =
+        "Attempts: " + attempts;
+
+    input.value = "";
+    input.focus();
+}
+
+function restartGame() {
+    secretNumber = Math.floor(Math.random() * 100) + 1;
+    attempts = 0;
+    finished = false;
+
+    document.getElementById("guess").value = "";
+    document.getElementById("message").textContent =
+        "New game! Make your first guess.";
+
+    document.getElementById("attempts").textContent =
+        "Attempts: 0";
+}
+</script>
+
+</body>
+</html>

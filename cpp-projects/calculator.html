@@ -1,0 +1,303 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C++ Calculator | Ratemo Tech</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #060b19;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .calculator {
+            width: 100%;
+            max-width: 370px;
+            background: #101a30;
+            padding: 25px;
+            border-radius: 18px;
+            border: 1px solid #23395d;
+            box-shadow: 0 0 25px rgba(0, 140, 255, 0.15);
+        }
+
+        h1 {
+            text-align: center;
+            color: #38aaff;
+            font-size: 23px;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #999;
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+
+        #display {
+            width: 100%;
+            height: 65px;
+            background: #060b19;
+            border: 1px solid #30496b;
+            border-radius: 10px;
+            color: #4ade80;
+            text-align: right;
+            padding: 15px;
+            font-size: 25px;
+            margin-bottom: 18px;
+            outline: none;
+        }
+
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+
+        button {
+            height: 58px;
+            border: none;
+            border-radius: 9px;
+            background: #172641;
+            color: white;
+            font-size: 19px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background: #29466c;
+        }
+
+        .operator {
+            background: #123e68;
+            color: #38aaff;
+        }
+
+        .clear {
+            background: #7f1d1d;
+        }
+
+        .clear:hover {
+            background: #991b1b;
+        }
+
+        .equal {
+            background: #168cff;
+        }
+
+        .equal:hover {
+            background: #0872d1;
+        }
+
+        .zero {
+            grid-column: span 2;
+        }
+
+        footer {
+            text-align: center;
+            color: #777;
+            font-size: 12px;
+            margin-top: 22px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="calculator">
+
+    <h1>RATEMO TECH</h1>
+    <p class="subtitle">C++ Simple Calculator</p>
+
+    <input type="text" id="display" value="0" readonly>
+
+    <div class="buttons">
+        <button class="clear" onclick="clearDisplay()">AC</button>
+        <button onclick="deleteLast()">DEL</button>
+        <button class="operator" onclick="appendOperator('%')">%</button>
+        <button class="operator" onclick="appendOperator('/')">÷</button>
+
+        <button onclick="appendNumber('7')">7</button>
+        <button onclick="appendNumber('8')">8</button>
+        <button onclick="appendNumber('9')">9</button>
+        <button class="operator" onclick="appendOperator('*')">×</button>
+
+        <button onclick="appendNumber('4')">4</button>
+        <button onclick="appendNumber('5')">5</button>
+        <button onclick="appendNumber('6')">6</button>
+        <button class="operator" onclick="appendOperator('-')">−</button>
+
+        <button onclick="appendNumber('1')">1</button>
+        <button onclick="appendNumber('2')">2</button>
+        <button onclick="appendNumber('3')">3</button>
+        <button class="operator" onclick="appendOperator('+')">+</button>
+
+        <button class="zero" onclick="appendNumber('0')">0</button>
+        <button onclick="appendDecimal()">.</button>
+        <button class="equal" onclick="calculate()">=</button>
+    </div>
+
+    <footer>
+        © 2026 Ratemo Tech. All Rights Reserved.
+    </footer>
+
+</div>
+
+<script>
+    const display = document.getElementById("display");
+
+    let firstNumber = null;
+    let operator = null;
+    let waitingForSecond = false;
+    let resetOnNextDigit = false;
+
+    function appendNumber(number) {
+        if (display.value === "Error") clearDisplay();
+
+        if (resetOnNextDigit) {
+            display.value = number;
+            resetOnNextDigit = false;
+            return;
+        }
+
+        if (waitingForSecond) {
+            display.value = number;
+            waitingForSecond = false;
+        } else {
+            display.value =
+                display.value === "0" ? number : display.value + number;
+        }
+    }
+
+    function appendDecimal() {
+        if (resetOnNextDigit || waitingForSecond) {
+            display.value = "0.";
+            resetOnNextDigit = false;
+            waitingForSecond = false;
+            return;
+        }
+
+        if (!display.value.includes(".")) {
+            display.value += ".";
+        }
+    }
+
+    function appendOperator(nextOperator) {
+        if (display.value === "Error") return;
+
+        const inputValue = Number(display.value);
+
+        if (operator && !waitingForSecond) {
+            const result = performCalculation(
+                firstNumber,
+                inputValue,
+                operator
+            );
+
+            if (result === null) return;
+
+            display.value = formatResult(result);
+            firstNumber = result;
+        } else {
+            firstNumber = inputValue;
+        }
+
+        operator = nextOperator;
+        waitingForSecond = true;
+        resetOnNextDigit = false;
+    }
+
+    function performCalculation(a, b, op) {
+        switch (op) {
+            case "+": return a + b;
+            case "-": return a - b;
+            case "*": return a * b;
+
+            case "/":
+                if (b === 0) {
+                    showError();
+                    return null;
+                }
+                return a / b;
+
+            case "%":
+                if (b === 0) {
+                    showError();
+                    return null;
+                }
+                return a % b;
+
+            default: return b;
+        }
+    }
+
+    function calculate() {
+        if (operator === null || waitingForSecond) return;
+
+        const secondNumber = Number(display.value);
+
+        const result = performCalculation(
+            firstNumber,
+            secondNumber,
+            operator
+        );
+
+        if (result === null) return;
+
+        display.value = formatResult(result);
+
+        firstNumber = null;
+        operator = null;
+        waitingForSecond = false;
+        resetOnNextDigit = true;
+    }
+
+    function formatResult(number) {
+        return String(Number(number.toPrecision(12)));
+    }
+
+    function showError() {
+        display.value = "Error";
+        firstNumber = null;
+        operator = null;
+        waitingForSecond = false;
+        resetOnNextDigit = true;
+    }
+
+    function clearDisplay() {
+        display.value = "0";
+        firstNumber = null;
+        operator = null;
+        waitingForSecond = false;
+        resetOnNextDigit = false;
+    }
+
+    function deleteLast() {
+        if (display.value === "Error" || resetOnNextDigit) {
+            clearDisplay();
+            return;
+        }
+
+        if (waitingForSecond) return;
+
+        display.value = display.value.slice(0, -1) || "0";
+    }
+</script>
+
+</body>
+</html>

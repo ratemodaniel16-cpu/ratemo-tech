@@ -1,0 +1,294 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Calculator | Ratemo Tech</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            background: #080d1b;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        .calculator {
+            width: 100%;
+            max-width: 380px;
+            padding: 28px;
+            background: #111a2e;
+            border: 1px solid #263653;
+            border-radius: 20px;
+            box-shadow: 0 15px 45px rgba(0,0,0,.4);
+        }
+
+        .brand {
+            text-align: center;
+            color: #42a5ff;
+            font-weight: bold;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 24px;
+            margin-bottom: 25px;
+        }
+
+        #display {
+            width: 100%;
+            height: 75px;
+            background: #080d1b;
+            border: 1px solid #304362;
+            border-radius: 12px;
+            color: white;
+            font-size: 30px;
+            text-align: right;
+            padding: 15px;
+            margin-bottom: 18px;
+        }
+
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+
+        button {
+            height: 60px;
+            border: none;
+            border-radius: 10px;
+            background: #263653;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        button:hover {
+            background: #385477;
+            transform: translateY(-2px);
+        }
+
+        .operator {
+            background: #1265b5;
+        }
+
+        .operator:hover {
+            background: #2185e5;
+        }
+
+        .clear {
+            background: #a83246;
+        }
+
+        .clear:hover {
+            background: #d3425b;
+        }
+
+        .equal {
+            background: #16865d;
+            grid-column: span 2;
+        }
+
+        .equal:hover {
+            background: #20a875;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 22px;
+            font-size: 12px;
+            color: #8293ad;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            color: #42a5ff;
+            text-decoration: none;
+            margin-top: 18px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="calculator">
+
+        <div class="brand">RATEMO TECH</div>
+        <h1>Online Calculator</h1>
+
+        <input type="text" id="display"
+               value="0" readonly aria-label="Calculator display">
+
+        <div class="buttons">
+
+            <button class="clear" onclick="clearDisplay()">AC</button>
+            <button onclick="deleteLast()">DEL</button>
+            <button class="operator" onclick="addOperator('%')">%</button>
+            <button class="operator" onclick="addOperator('/')">÷</button>
+
+            <button onclick="addNumber('7')">7</button>
+            <button onclick="addNumber('8')">8</button>
+            <button onclick="addNumber('9')">9</button>
+            <button class="operator" onclick="addOperator('*')">×</button>
+
+            <button onclick="addNumber('4')">4</button>
+            <button onclick="addNumber('5')">5</button>
+            <button onclick="addNumber('6')">6</button>
+            <button class="operator" onclick="addOperator('-')">−</button>
+
+            <button onclick="addNumber('1')">1</button>
+            <button onclick="addNumber('2')">2</button>
+            <button onclick="addNumber('3')">3</button>
+            <button class="operator" onclick="addOperator('+')">+</button>
+
+            <button onclick="addNumber('0')">0</button>
+            <button onclick="addNumber('.')">.</button>
+            <button class="equal" onclick="calculate()">=</button>
+
+        </div>
+
+        <div class="footer">
+            Built by Ratemo Tech
+        </div>
+
+        <a href="../python-project.html" class="back">
+            ← Back to Python Projects
+        </a>
+
+    </main>
+
+    <script>
+        const display = document.getElementById("display");
+
+        let firstNumber = null;
+        let operator = null;
+        let waitingForSecondNumber = false;
+
+        function addNumber(number) {
+            if (display.value === "Error") {
+                display.value = "0";
+            }
+
+            if (waitingForSecondNumber) {
+                display.value = number === "." ? "0." : number;
+                waitingForSecondNumber = false;
+                return;
+            }
+
+            if (number === "." && display.value.includes(".")) {
+                return;
+            }
+
+            if (display.value === "0" && number !== ".") {
+                display.value = number;
+            } else {
+                display.value += number;
+            }
+        }
+
+        function addOperator(selectedOperator) {
+            const current = Number(display.value);
+
+            if (!Number.isFinite(current)) return;
+
+            if (operator && !waitingForSecondNumber) {
+                calculate();
+            }
+
+            firstNumber = Number(display.value);
+            operator = selectedOperator;
+            waitingForSecondNumber = true;
+        }
+
+        function calculate() {
+            if (operator === null || waitingForSecondNumber) {
+                return;
+            }
+
+            const secondNumber = Number(display.value);
+            let result;
+
+            switch (operator) {
+                case "+":
+                    result = firstNumber + secondNumber;
+                    break;
+
+                case "-":
+                    result = firstNumber - secondNumber;
+                    break;
+
+                case "*":
+                    result = firstNumber * secondNumber;
+                    break;
+
+                case "/":
+                    if (secondNumber === 0) {
+                        display.value = "Error";
+                        resetCalculator();
+                        return;
+                    }
+                    result = firstNumber / secondNumber;
+                    break;
+
+                case "%":
+                    if (secondNumber === 0) {
+                        display.value = "Error";
+                        resetCalculator();
+                        return;
+                    }
+                    result = firstNumber % secondNumber;
+                    break;
+            }
+
+            if (!Number.isFinite(result)) {
+                display.value = "Error";
+            } else {
+                display.value = String(Number(result.toPrecision(12)));
+            }
+
+            resetCalculator();
+        }
+
+        function resetCalculator() {
+            firstNumber = null;
+            operator = null;
+            waitingForSecondNumber = false;
+        }
+
+        function clearDisplay() {
+            display.value = "0";
+            resetCalculator();
+        }
+
+        function deleteLast() {
+            if (display.value === "Error") {
+                clearDisplay();
+                return;
+            }
+
+            if (waitingForSecondNumber) return;
+
+            display.value = display.value.length > 1
+                ? display.value.slice(0, -1)
+                : "0";
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,379 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Quiz Game | Ratemo Tech</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #060b19;
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .quiz-container {
+            background: #101a30;
+            width: 100%;
+            max-width: 650px;
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid #23395d;
+            box-shadow: 0 0 25px rgba(0, 140, 255, 0.12);
+        }
+
+        h1 {
+            text-align: center;
+            color: #38aaff;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #aaa;
+            margin-bottom: 25px;
+        }
+
+        .progress {
+            color: #38aaff;
+            margin-bottom: 12px;
+        }
+
+        .progress-bar {
+            background: #26344d;
+            height: 8px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: #168cff;
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s;
+        }
+
+        #question {
+            font-size: 21px;
+            margin-bottom: 22px;
+            line-height: 1.5;
+        }
+
+        .options {
+            display: grid;
+            gap: 12px;
+        }
+
+        .option {
+            padding: 15px;
+            background: #172641;
+            color: white;
+            border: 1px solid #30496b;
+            border-radius: 8px;
+            text-align: left;
+            cursor: pointer;
+            font-size: 16px;
+            transition: 0.2s;
+        }
+
+        .option:hover:not(:disabled) {
+            background: #203b60;
+            border-color: #168cff;
+        }
+
+        .option:disabled {
+            cursor: default;
+        }
+
+        .correct {
+            background: #14532d;
+            border-color: #22c55e;
+        }
+
+        .wrong {
+            background: #7f1d1d;
+            border-color: #ef4444;
+        }
+
+        #feedback {
+            margin-top: 18px;
+            font-weight: bold;
+            min-height: 24px;
+        }
+
+        .next-btn, .restart-btn {
+            background: #168cff;
+            color: white;
+            border: none;
+            padding: 13px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 22px;
+            font-size: 16px;
+            display: none;
+        }
+
+        .next-btn:hover, .restart-btn:hover {
+            background: #0872d1;
+        }
+
+        #result {
+            text-align: center;
+            display: none;
+        }
+
+        #result h2 {
+            color: #38aaff;
+            margin-bottom: 15px;
+        }
+
+        #score {
+            font-size: 35px;
+            margin: 20px 0;
+        }
+
+        footer {
+            text-align: center;
+            color: #777;
+            font-size: 13px;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="quiz-container">
+
+    <div id="quiz">
+        <h1>Python Quiz Game</h1>
+        <p class="subtitle">Test your Python programming knowledge!</p>
+
+        <p class="progress" id="progress">Question 1 of 10</p>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <h2 id="question"></h2>
+
+        <div class="options" id="options"></div>
+
+        <p id="feedback"></p>
+
+        <button class="next-btn" id="nextBtn" onclick="nextQuestion()">
+            Next Question
+        </button>
+    </div>
+
+    <div id="result">
+        <h2>Quiz Completed!</h2>
+        <p>Your final score is:</p>
+        <div id="score"></div>
+        <p id="message"></p>
+
+        <button class="restart-btn" id="restartBtn" onclick="restartQuiz()">
+            Play Again
+        </button>
+    </div>
+
+    <footer>
+        © 2026 Ratemo Tech. All Rights Reserved.
+    </footer>
+
+</div>
+
+<script>
+    const questions = [
+        {
+            question: "1. Which keyword is used to create a function in Python?",
+            options: ["function", "def", "fun", "create"],
+            answer: 1
+        },
+        {
+            question: "2. Which symbol is used for comments in Python?",
+            options: ["//", "/*", "#", "<!--"],
+            answer: 2
+        },
+        {
+            question: "3. What is the output of print(2 + 3)?",
+            options: ["23", "6", "5", "Error"],
+            answer: 2
+        },
+        {
+            question: "4. Which data type stores True or False?",
+            options: ["String", "Boolean", "Integer", "Float"],
+            answer: 1
+        },
+        {
+            question: "5. Which loop repeats while a condition is true?",
+            options: ["for", "repeat", "while", "loop"],
+            answer: 2
+        },
+        {
+            question: "6. Which function displays output in Python?",
+            options: ["input()", "display()", "show()", "print()"],
+            answer: 3
+        },
+        {
+            question: "7. What is the correct way to create a list?",
+            options: ["(1, 2, 3)", "{1, 2, 3}", "[1, 2, 3]", "<1, 2, 3>"],
+            answer: 2
+        },
+        {
+            question: "8. Which operator checks equality?",
+            options: ["=", "==", "!=", ">"],
+            answer: 1
+        },
+        {
+            question: "9. Which keyword is used to import a module?",
+            options: ["include", "using", "import", "module"],
+            answer: 2
+        },
+        {
+            question: "10. What does len() do?",
+            options: [
+                "Deletes a variable",
+                "Counts the length of an object",
+                "Prints text",
+                "Creates a list"
+            ],
+            answer: 1
+        }
+    ];
+
+    let currentQuestion = 0;
+    let score = 0;
+    let answered = false;
+
+    const questionElement = document.getElementById("question");
+    const optionsElement = document.getElementById("options");
+    const feedbackElement = document.getElementById("feedback");
+    const nextButton = document.getElementById("nextBtn");
+
+    function loadQuestion() {
+        answered = false;
+
+        const q = questions[currentQuestion];
+
+        document.getElementById("progress").textContent =
+            `Question ${currentQuestion + 1} of ${questions.length}`;
+
+        document.getElementById("progressFill").style.width =
+            `${(currentQuestion / questions.length) * 100}%`;
+
+        questionElement.textContent = q.question;
+        optionsElement.innerHTML = "";
+        feedbackElement.textContent = "";
+        nextButton.style.display = "none";
+
+        q.options.forEach((option, index) => {
+            const button = document.createElement("button");
+
+            button.className = "option";
+            button.textContent = option;
+            button.addEventListener("click", () => selectAnswer(index));
+
+            optionsElement.appendChild(button);
+        });
+    }
+
+    function selectAnswer(selected) {
+        if (answered) return;
+
+        answered = true;
+
+        const correct = questions[currentQuestion].answer;
+        const buttons = optionsElement.querySelectorAll(".option");
+
+        buttons.forEach((button, index) => {
+            button.disabled = true;
+
+            if (index === correct) {
+                button.classList.add("correct");
+            }
+
+            if (index === selected && selected !== correct) {
+                button.classList.add("wrong");
+            }
+        });
+
+        if (selected === correct) {
+            score++;
+            feedbackElement.textContent = "Correct! Well done.";
+            feedbackElement.style.color = "#4ade80";
+        } else {
+            feedbackElement.textContent = "Incorrect. The green answer is correct.";
+            feedbackElement.style.color = "#f87171";
+        }
+
+        nextButton.style.display = "inline-block";
+        nextButton.textContent =
+            currentQuestion === questions.length - 1
+                ? "See Results"
+                : "Next Question";
+    }
+
+    function nextQuestion() {
+        currentQuestion++;
+
+        if (currentQuestion < questions.length) {
+            loadQuestion();
+        } else {
+            showResults();
+        }
+    }
+
+    function showResults() {
+        document.getElementById("quiz").style.display = "none";
+        document.getElementById("result").style.display = "block";
+
+        document.getElementById("progressFill").style.width = "100%";
+
+        document.getElementById("score").textContent =
+            `${score} / ${questions.length}`;
+
+        let message;
+
+        if (score === 10) {
+            message = "Excellent! Perfect score!";
+        } else if (score >= 7) {
+            message = "Great work! You know your Python.";
+        } else if (score >= 5) {
+            message = "Good effort! Keep practising.";
+        } else {
+            message = "Keep learning. You can improve!";
+        }
+
+        document.getElementById("message").textContent = message;
+        document.getElementById("restartBtn").style.display = "inline-block";
+    }
+
+    function restartQuiz() {
+        currentQuestion = 0;
+        score = 0;
+
+        document.getElementById("quiz").style.display = "block";
+        document.getElementById("result").style.display = "none";
+
+        loadQuestion();
+    }
+
+    loadQuestion();
+</script>
+
+</body>
+</html>

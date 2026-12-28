@@ -1,0 +1,220 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Banking System | Ratemo Tech</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+    background: #080d1c;
+    color: white;
+}
+
+.bank {
+    width: 100%;
+    max-width: 450px;
+    padding: 30px;
+    background: #111a30;
+    border: 1px solid #263858;
+    border-radius: 18px;
+    text-align: center;
+}
+
+h1 {
+    color: #38bdf8;
+}
+
+.balance {
+    margin: 25px 0;
+    padding: 25px;
+    background: #080d1c;
+    border-radius: 12px;
+}
+
+.balance h2 {
+    color: #94a3b8;
+    font-size: 16px;
+}
+
+.balance p {
+    color: #38bdf8;
+    font-size: 30px;
+    font-weight: bold;
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 15px;
+    border: 1px solid #385477;
+    border-radius: 8px;
+    background: #080d1c;
+    color: white;
+    font-size: 17px;
+}
+
+.buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+button {
+    padding: 13px;
+    border: none;
+    border-radius: 8px;
+    background: #0284c7;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #0369a1;
+}
+
+#message {
+    min-height: 25px;
+    margin-top: 20px;
+    font-weight: bold;
+}
+
+.notice {
+    color: #94a3b8;
+    font-size: 12px;
+    margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="bank">
+
+    <h1>Banking System</h1>
+    <p>Manage your demo account.</p>
+
+    <div class="balance">
+        <h2>Available Balance</h2>
+        <p id="balance">KSh 1,000.00</p>
+    </div>
+
+    <input
+        type="number"
+        id="amount"
+        placeholder="Enter amount (KSh)"
+        min="0.01"
+        step="0.01"
+    >
+
+    <div class="buttons">
+        <button onclick="deposit()">Deposit</button>
+        <button onclick="withdraw()">Withdraw</button>
+        <button onclick="checkBalance()">Check Balance</button>
+        <button onclick="resetAccount()">Reset Account</button>
+    </div>
+
+    <div id="message">Welcome to your demo account!</div>
+
+    <p class="notice">
+        This is a simulated banking project.
+        No real money or bank accounts are involved.
+    </p>
+
+</div>
+
+<script>
+let balance = 1000;
+
+function updateBalance() {
+    document.getElementById("balance").textContent =
+        "KSh " + balance.toLocaleString("en-KE", {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        });
+}
+
+function getAmount() {
+    const amount = Number(document.getElementById("amount").value);
+
+    if (!Number.isFinite(amount) || amount <= 0) {
+        document.getElementById("message").textContent =
+            "Please enter a valid amount.";
+        return null;
+    }
+
+    return amount;
+}
+
+function deposit() {
+    const amount = getAmount();
+
+    if (amount === null) return;
+
+    balance += amount;
+
+    updateBalance();
+
+    document.getElementById("message").textContent =
+        "Deposit successful!";
+
+    document.getElementById("amount").value = "";
+}
+
+function withdraw() {
+    const amount = getAmount();
+
+    if (amount === null) return;
+
+    if (amount > balance) {
+        document.getElementById("message").textContent =
+            "Insufficient balance!";
+        return;
+    }
+
+    balance -= amount;
+
+    updateBalance();
+
+    document.getElementById("message").textContent =
+        "Withdrawal successful!";
+
+    document.getElementById("amount").value = "";
+}
+
+function checkBalance() {
+    document.getElementById("message").textContent =
+        "Your balance is KSh " +
+        balance.toLocaleString("en-KE", {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        });
+}
+
+function resetAccount() {
+    balance = 1000;
+    updateBalance();
+
+    document.getElementById("amount").value = "";
+
+    document.getElementById("message").textContent =
+        "Demo account has been reset.";
+}
+
+</script>
+
+</body>
+</html>

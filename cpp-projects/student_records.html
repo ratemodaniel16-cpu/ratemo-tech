@@ -1,0 +1,504 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C++ Student Records | Ratemo Tech</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #060b19;
+    color: white;
+    min-height: 100vh;
+    padding: 25px;
+}
+
+.container {
+    max-width: 1000px;
+    margin: auto;
+}
+
+header {
+    text-align: center;
+    margin: 20px 0 30px;
+}
+
+header h1 {
+    color: #38aaff;
+    margin-bottom: 10px;
+}
+
+header p {
+    color: #aaa;
+}
+
+.panel {
+    background: #101a30;
+    border: 1px solid #23395d;
+    border-radius: 12px;
+    padding: 22px;
+    margin-bottom: 22px;
+}
+
+.panel h2 {
+    color: #38aaff;
+    margin-bottom: 18px;
+    font-size: 20px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+}
+
+input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #30496b;
+    border-radius: 7px;
+    background: #172641;
+    color: white;
+    outline: none;
+}
+
+input:focus {
+    border-color: #168cff;
+}
+
+button {
+    padding: 11px 17px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    color: white;
+    background: #168cff;
+    margin-top: 12px;
+}
+
+button:hover {
+    background: #0872d1;
+}
+
+.search-input {
+    margin-bottom: 15px;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px;
+}
+
+th, td {
+    padding: 13px;
+    border-bottom: 1px solid #30496b;
+    text-align: left;
+}
+
+th {
+    color: #38aaff;
+    background: #172641;
+}
+
+td {
+    color: #ddd;
+}
+
+.action-btn {
+    margin: 3px;
+    padding: 7px 10px;
+    font-size: 12px;
+}
+
+.edit-btn {
+    background: #0d9488;
+}
+
+.delete-btn {
+    background: #b91c1c;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.stat-card {
+    background: #101a30;
+    border: 1px solid #23395d;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.stat-card h3 {
+    color: #38aaff;
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.stat-card p {
+    color: #aaa;
+}
+
+.notice {
+    color: #fbbf24;
+    font-size: 13px;
+    line-height: 1.6;
+    margin-top: 15px;
+}
+
+#message {
+    margin-top: 12px;
+    color: #4ade80;
+}
+
+footer {
+    text-align: center;
+    color: #777;
+    margin-top: 30px;
+    font-size: 13px;
+}
+
+@media(max-width: 600px) {
+    body {
+        padding: 12px;
+    }
+
+    .panel {
+        padding: 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+    <h1>RATEMO TECH</h1>
+    <p>C++ Student Records System</p>
+</header>
+
+<div class="stats">
+    <div class="stat-card">
+        <h3 id="totalStudents">0</h3>
+        <p>Total Students</p>
+    </div>
+
+    <div class="stat-card">
+        <h3 id="totalClasses">0</h3>
+        <p>Different Classes</p>
+    </div>
+</div>
+
+<section class="panel">
+    <h2 id="formTitle">Register Student</h2>
+
+    <form id="studentForm">
+        <div class="form-grid">
+            <input type="text" id="name"
+                placeholder="Student Name" required>
+
+            <input type="text" id="admission"
+                placeholder="Admission Number" required>
+
+            <input type="text" id="studentClass"
+                placeholder="Class" required>
+        </div>
+
+        <button type="submit" id="submitBtn">
+            Register Student
+        </button>
+
+        <button type="button" id="cancelEdit"
+            style="display:none; background:#64748b;">
+            Cancel Edit
+        </button>
+    </form>
+
+    <p id="message"></p>
+
+    <p class="notice">
+        Demo only: Use fictional student details. Records are saved
+        in this browser and are not shared with other visitors.
+    </p>
+</section>
+
+<section class="panel">
+    <h2>Student Records</h2>
+
+    <input
+        type="text"
+        id="search"
+        class="search-input"
+        placeholder="Search by name, admission number or class..."
+    >
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Name</th>
+                    <th>Admission</th>
+                    <th>Class</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody id="studentTable">
+                <tr>
+                    <td colspan="5">No students registered yet.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<footer>
+    © 2026 Ratemo Tech. All Rights Reserved.
+</footer>
+
+</div>
+
+<script>
+const form = document.getElementById("studentForm");
+const nameInput = document.getElementById("name");
+const admissionInput = document.getElementById("admission");
+const classInput = document.getElementById("studentClass");
+const table = document.getElementById("studentTable");
+const searchInput = document.getElementById("search");
+const message = document.getElementById("message");
+
+let students = [];
+
+try {
+    const saved = JSON.parse(
+        localStorage.getItem("cppRatemoStudents") || "[]"
+    );
+
+    students = Array.isArray(saved) ? saved : [];
+} catch {
+    students = [];
+}
+
+let editingId = null;
+
+function saveStudents() {
+    try {
+        localStorage.setItem(
+            "cppRatemoStudents",
+            JSON.stringify(students)
+        );
+        return true;
+    } catch {
+        message.textContent = "Could not save records in this browser.";
+        return false;
+    }
+}
+
+function updateStats() {
+    document.getElementById("totalStudents").textContent =
+        students.length;
+
+    const classes = new Set(
+        students.map(student => student.studentClass.toLowerCase())
+    );
+
+    document.getElementById("totalClasses").textContent =
+        classes.size;
+}
+
+function renderStudents(filter = "") {
+    table.innerHTML = "";
+
+    const query = filter.trim().toLowerCase();
+
+    const filtered = students.filter(student =>
+        student.name.toLowerCase().includes(query) ||
+        student.admission.toLowerCase().includes(query) ||
+        student.studentClass.toLowerCase().includes(query)
+    );
+
+    if (filtered.length === 0) {
+        const row = document.createElement("tr");
+        const cell = document.createElement("td");
+
+        cell.colSpan = 5;
+        cell.textContent = students.length
+            ? "No matching students found."
+            : "No students registered yet.";
+
+        row.appendChild(cell);
+        table.appendChild(row);
+        return;
+    }
+
+    filtered.forEach((student, index) => {
+        const row = document.createElement("tr");
+
+        const values = [
+            index + 1,
+            student.name,
+            student.admission,
+            student.studentClass
+        ];
+
+        values.forEach(value => {
+            const cell = document.createElement("td");
+            cell.textContent = value;
+            row.appendChild(cell);
+        });
+
+        const actions = document.createElement("td");
+
+        const editButton = document.createElement("button");
+        editButton.textContent = "Edit";
+        editButton.className = "action-btn edit-btn";
+        editButton.addEventListener("click", () => editStudent(student.id));
+
+        const deleteButton = document.createElement("button");
+        deleteButton.textContent = "Delete";
+        deleteButton.className = "action-btn delete-btn";
+        deleteButton.addEventListener("click", () => deleteStudent(student.id));
+
+        actions.append(editButton, deleteButton);
+        row.appendChild(actions);
+
+        table.appendChild(row);
+    });
+}
+
+form.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const name = nameInput.value.trim();
+    const admission = admissionInput.value.trim();
+    const studentClass = classInput.value.trim();
+
+    if (!name || !admission || !studentClass) return;
+
+    const duplicate = students.some(student =>
+        student.admission.toLowerCase() === admission.toLowerCase() &&
+        student.id !== editingId
+    );
+
+    if (duplicate) {
+        message.textContent = "Admission number already exists!";
+        return;
+    }
+
+    if (editingId !== null) {
+        const student = students.find(item => item.id === editingId);
+
+        if (!student) return;
+
+        student.name = name;
+        student.admission = admission;
+        student.studentClass = studentClass;
+
+        message.textContent = "Student updated successfully!";
+    } else {
+        students.push({
+            id: Date.now().toString() + Math.random().toString(36).slice(2),
+            name,
+            admission,
+            studentClass
+        });
+
+        message.textContent = "Student registered successfully!";
+    }
+
+    if (!saveStudents()) return;
+
+    form.reset();
+    editingId = null;
+    document.getElementById("formTitle").textContent = "Register Student";
+    document.getElementById("submitBtn").textContent = "Register Student";
+    document.getElementById("cancelEdit").style.display = "none";
+
+    updateStats();
+    renderStudents(searchInput.value);
+});
+
+function editStudent(id) {
+    const student = students.find(item => item.id === id);
+
+    if (!student) return;
+
+    editingId = id;
+
+    nameInput.value = student.name;
+    admissionInput.value = student.admission;
+    classInput.value = student.studentClass;
+
+    document.getElementById("formTitle").textContent = "Edit Student";
+    document.getElementById("submitBtn").textContent = "Save Changes";
+    document.getElementById("cancelEdit").style.display = "inline-block";
+
+    message.textContent = "Editing student record.";
+    nameInput.focus();
+}
+
+function deleteStudent(id) {
+    const student = students.find(item => item.id === id);
+
+    if (!student) return;
+
+    if (!confirm("Delete " + student.name + "'s record?")) return;
+
+    students = students.filter(item => item.id !== id);
+
+    if (!saveStudents()) return;
+
+    if (editingId === id) {
+        cancelEdit();
+    }
+
+    message.textContent = "Student deleted successfully!";
+
+    updateStats();
+    renderStudents(searchInput.value);
+}
+
+function cancelEdit() {
+    editingId = null;
+    form.reset();
+
+    document.getElementById("formTitle").textContent = "Register Student";
+    document.getElementById("submitBtn").textContent = "Register Student";
+    document.getElementById("cancelEdit").style.display = "none";
+
+    message.textContent = "";
+}
+
+document.getElementById("cancelEdit")
+    .addEventListener("click", cancelEdit);
+
+searchInput.addEventListener("input", function() {
+    renderStudents(this.value);
+});
+
+updateStats();
+renderStudents();
+</script>
+
+</body>
+</html>
